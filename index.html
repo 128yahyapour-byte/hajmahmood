@@ -45,13 +45,13 @@
       color: #ffefc2;
     }
 
-    /* بخش بالایی: عکس چپ، متن راست */
+    /* بخش بالایی - موبایل: عکس بالا، متن زیر */
     .top-section {
       display: flex;
-      flex-direction: row-reverse;
-      align-items: flex-start;
-      gap: 16px;
-      margin: 20px 0 15px;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin: 15px 0 15px;
     }
     
     .photo-wrapper {
@@ -70,24 +70,24 @@
     }
     
     .text-wrapper {
-      text-align: right;
-      flex: 1;
+      text-align: center;
+      width: 100%;
     }
     .name {
       font-size: 18px;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
       font-weight: bold;
     }
     .dates {
       font-size: 12px;
       color: #ffddaa;
-      margin-bottom: 8px;
-      line-height: 1.4;
+      margin-bottom: 10px;
+      line-height: 1.6;
     }
     .intro {
       font-size: 13px;
       line-height: 1.8;
-      margin: 5px 0;
+      margin: 8px 0;
     }
 
     .card {
@@ -102,6 +102,7 @@
       margin: 0 0 8px;
       font-size: 16px;
       color: #ffcc80;
+      text-align: center;
     }
     .duaa {
       font-size: 13px;
@@ -141,6 +142,7 @@
     footer {
       font-size: 11px;
       color: #cccccc;
+      text-align: center;
     }
     .page-footer-glow {
       margin-top: 20px;
@@ -151,7 +153,7 @@
                 rgba(0,0,0,0.95));
     }
 
-    /* تبلت و بالاتر */
+    /* تبلت و بالاتر - عکس چپ، متن راست */
     @media (min-width: 768px) {
       .container {
         padding: 20px 15px 60px;
@@ -167,6 +169,8 @@
       }
       
       .top-section {
+        flex-direction: row-reverse;
+        align-items: flex-start;
         gap: 24px;
         margin: 25px 0 15px;
       }
@@ -175,15 +179,24 @@
         height: 320px;
         border-radius: 16px;
       }
+      
+      .text-wrapper {
+        text-align: right;
+        width: auto;
+        flex: 1;
+      }
       .name {
         font-size: 24px;
+        margin-bottom: 3px;
       }
       .dates {
         font-size: 14px;
+        margin-bottom: 12px;
       }
       .intro {
         font-size: 15px;
         line-height: 2;
+        margin: 6px 0;
       }
       
       .card {
@@ -210,6 +223,10 @@
       .card button {
         padding: 8px 18px;
         font-size: 14px;
+      }
+      
+      footer {
+        text-align: center;
       }
     }
   </style>
