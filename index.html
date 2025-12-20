@@ -206,15 +206,22 @@
       </div>
     </div>
 
-    <div class="card messages">
-      <h3>پیام تسلیت و خاطرات شما</h3>
-      <p style="font-size: 14px;">
-        برای دلگرمی خانواده و به یادگار ماندن خاطرات، می‌توانید پیام خود را در کادر زیر بنویسید
-        و هنگام انتشار سایت، امکان ثبت پیام را فعال کنید.
-      </p>
-      <textarea placeholder="پیام تسلیت، خاطره یا دعای خود را اینجا بنویسید..."></textarea>
-      <button type="button">ثبت نمادین پیام</button>
+<div class="card messages">
+  <h3>پیام تسلیت و خاطرات شما</h3>
+  <p style="font-size: 14px;">
+    برای دلگرمی خانواده و به یادگار ماندن خاطرات، می‌توانید پیام خود را در کادر زیر بنویسید.
+  </p>
+  <form action="https://formspree.io/f/mzdpewqk" method="POST" style="text-align: right;">
+    <div style="margin-bottom: 12px;">
+      <textarea name="message" placeholder="پیام تسلیت، خاطره یا دعای خود را اینجا بنویسید..." required style="width: 100%; min-height: 120px; border-radius: 8px; border: none; padding: 10px; font-family: inherit; resize: vertical;"></textarea>
     </div>
+    <div style="margin-bottom: 10px;">
+      <input type="email" name="email" placeholder="ایمیل شما (اختیاری)" style="width: 100%; padding: 8px; border-radius: 8px; border: none; font-family: inherit; font-size: 14px;">
+    </div>
+    <button type="submit" style="padding: 8px 18px; border-radius: 20px; border: none; background: #ff7043; color: #fff; cursor: pointer; font-size: 14px; font-family: inherit;">ارسال پیام</button>
+  </form>
+</div>
+
   </div>
 
   <div class="page-footer-glow">
@@ -224,4 +231,5 @@
   </div>
 </body>
 </html>
+
 
