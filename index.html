@@ -105,12 +105,7 @@
       color: #ffb74d;
     }
 
-    .messages-form {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .messages-form textarea {
+    .card textarea {
       width: 100%;
       min-height: 120px;
       border-radius: 8px;
@@ -120,15 +115,8 @@
       resize: vertical;
       font-size: 14px;
     }
-    .messages-form input {
-      width: 100%;
-      padding: 8px;
-      border-radius: 8px;
-      border: none;
-      font-family: inherit;
-      font-size: 14px;
-    }
-    .messages-form button {
+    .card button {
+      margin-top: 10px;
       padding: 8px 18px;
       border-radius: 20px;
       border: none;
@@ -137,9 +125,8 @@
       cursor: pointer;
       font-size: 14px;
       font-family: inherit;
-      align-self: center;
     }
-    .messages-form button:hover {
+    .card button:hover {
       background: #ff5722;
     }
 
@@ -227,11 +214,8 @@
       <p style="font-size: 14px; margin-bottom: 16px;">
         برای دلگرمی خانواده و به یادگار ماندن خاطرات، می‌توانید پیام خود را در کادر زیر بنویسید.
       </p>
-      <form action="https://formspree.io/f/mzdpewqk" method="POST" class="messages-form">
-        <textarea name="message" placeholder="پیام تسلیت، خاطره یا دعای خود را اینجا بنویسید..." required></textarea>
-        <input type="email" name="email" placeholder="ایمیل شما (اختیاری)">
-        <button type="submit">ارسال پیام</button>
-      </form>
+      <textarea placeholder="پیام تسلیت، خاطره یا دعای خود را اینجا بنویسید..."></textarea>
+      <button>ثبت نمادین پیام</button>
     </div>
 
   </div>
