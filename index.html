@@ -2,12 +2,17 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>یادبود مرحوم حاج محمود یحیی‌پور</title>
 
   <!-- فونت فارسی وزیرمتن -->
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css">
 
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       font-family: Vazirmatn, sans-serif;
@@ -15,26 +20,28 @@
       color: #fff;
       text-align: center;
     }
+    
     .container {
       max-width: 900px;
       margin: 0 auto;
-      padding: 20px 15px 60px;
+      padding: 15px 10px 40px;
     }
+
     header {
-      margin-bottom: 10px;
+      margin-bottom: 15px;
     }
     header h1 {
-      margin: 10px 0 5px;
-      font-size: 26px;
+      margin: 8px 0 3px;
+      font-size: 24px;
     }
     header h2 {
       margin: 0;
-      font-size: 20px;
+      font-size: 18px;
       color: #ffd27f;
     }
     .bismillah {
-      font-size: 18px;
-      margin-top: 10px;
+      font-size: 16px;
+      margin-top: 8px;
       color: #ffefc2;
     }
 
@@ -42,17 +49,18 @@
     .top-section {
       display: flex;
       flex-direction: row-reverse;
-      align-items: center;
-      gap: 24px;
-      margin: 25px 0 15px;
+      align-items: flex-start;
+      gap: 16px;
+      margin: 20px 0 15px;
     }
+    
     .photo-wrapper {
-      width: 260px;
-      height: 320px;
-      border-radius: 16px;
+      width: 200px;
+      height: 240px;
+      border-radius: 12px;
       overflow: hidden;
       border: 3px solid rgba(255,255,255,0.8);
-      box-shadow: 0 0 20px rgba(0,0,0,0.8);
+      box-shadow: 0 0 15px rgba(0,0,0,0.8);
       flex-shrink: 0;
     }
     .photo-wrapper img {
@@ -60,118 +68,148 @@
       height: 100%;
       object-fit: cover;
     }
+    
     .text-wrapper {
       text-align: right;
       flex: 1;
     }
     .name {
-      font-size: 24px;
-      margin-bottom: 4px;
+      font-size: 18px;
+      margin-bottom: 3px;
       font-weight: bold;
     }
     .dates {
-      font-size: 14px;
+      font-size: 12px;
       color: #ffddaa;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
+      line-height: 1.4;
     }
     .intro {
-      font-size: 15px;
-      line-height: 2;
-      margin: 6px 0;
+      font-size: 13px;
+      line-height: 1.8;
+      margin: 5px 0;
     }
 
     .card {
       background: rgba(0,0,0,0.5);
-      border-radius: 12px;
-      padding: 20px;
-      margin: 15px 0;
-      box-shadow: 0 0 15px rgba(0,0,0,0.6);
+      border-radius: 10px;
+      padding: 15px;
+      margin: 12px 0;
+      box-shadow: 0 0 12px rgba(0,0,0,0.6);
       text-align: right;
     }
     .card h3 {
-      margin-top: 0;
-      margin-bottom: 10px;
-      font-size: 18px;
+      margin: 0 0 8px;
+      font-size: 16px;
       color: #ffcc80;
-      text-align: right;
     }
     .duaa {
-      font-size: 15px;
-      line-height: 2.3;
+      font-size: 13px;
+      line-height: 2;
     }
     .candles {
-      margin-top: 15px;
-      font-size: 13px;
+      margin-top: 12px;
+      font-size: 12px;
       color: #ffb74d;
     }
 
-    .messages-form {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .messages-form textarea {
+    .card textarea {
       width: 100%;
-      min-height: 120px;
+      min-height: 100px;
       border-radius: 8px;
       border: none;
       padding: 10px;
       font-family: inherit;
       resize: vertical;
-      font-size: 14px;
+      font-size: 13px;
     }
-    .messages-form input {
-      width: 100%;
-      padding: 8px;
-      border-radius: 8px;
-      border: none;
-      font-family: inherit;
-      font-size: 14px;
-    }
-    .messages-form button {
-      padding: 8px 18px;
-      border-radius: 20px;
+    .card button {
+      margin-top: 8px;
+      padding: 7px 16px;
+      border-radius: 18px;
       border: none;
       background: #ff7043;
       color: #fff;
       cursor: pointer;
-      font-size: 14px;
+      font-size: 13px;
       font-family: inherit;
-      align-self: center;
     }
-    .messages-form button:hover {
+    .card button:hover {
       background: #ff5722;
     }
 
     footer {
-      font-size: 12px;
+      font-size: 11px;
       color: #cccccc;
     }
     .page-footer-glow {
-      margin-top: 30px;
-      padding: 20px 10px 10px;
+      margin-top: 20px;
+      padding: 15px 10px 8px;
       border-top: 1px solid rgba(255,255,255,0.08);
       background: radial-gradient(circle at bottom,
                 rgba(255,171,64,0.35),
                 rgba(0,0,0,0.95));
     }
 
-    @media (max-width: 600px) {
-      .top-section {
-        flex-direction: column;
-      }
-      .photo-wrapper {
-        width: 220px;
-        height: 280px;
-      }
-      .intro, .duaa {
-        font-size: 14px;
+    /* تبلت و بالاتر */
+    @media (min-width: 768px) {
+      .container {
+        padding: 20px 15px 60px;
       }
       header h1 {
-        font-size: 22px;
+        font-size: 26px;
       }
       header h2 {
+        font-size: 20px;
+      }
+      .bismillah {
         font-size: 18px;
+      }
+      
+      .top-section {
+        gap: 24px;
+        margin: 25px 0 15px;
+      }
+      .photo-wrapper {
+        width: 260px;
+        height: 320px;
+        border-radius: 16px;
+      }
+      .name {
+        font-size: 24px;
+      }
+      .dates {
+        font-size: 14px;
+      }
+      .intro {
+        font-size: 15px;
+        line-height: 2;
+      }
+      
+      .card {
+        padding: 20px;
+        margin: 15px 0;
+        border-radius: 12px;
+      }
+      .card h3 {
+        font-size: 18px;
+        margin-bottom: 10px;
+      }
+      .duaa {
+        font-size: 15px;
+        line-height: 2.3;
+      }
+      .candles {
+        font-size: 13px;
+      }
+      
+      .card textarea {
+        min-height: 120px;
+        font-size: 14px;
+      }
+      .card button {
+        padding: 8px 18px;
+        font-size: 14px;
       }
     }
   </style>
@@ -191,7 +229,7 @@
 
       <div class="text-wrapper">
         <div class="name">شادروان حاج محمود یحیی‌پور</div>
-        <div class="dates">تاریخ تولد: 10 فروردین 1339 / تاریخ وفات: 23 مرداد ماه 1400</div>
+        <div class="dates">تاریخ تولد: 10 فروردین 1339<br>تاریخ وفات: 23 مرداد 1400</div>
 
         <p class="intro">
           به پاس سال‌ها زحمت، مهربانی و خاطراتی که هرگز از ذهن خانواده و دوستان پاک نخواهد شد،
@@ -224,14 +262,11 @@
 
     <div class="card">
       <h3>پیام تسلیت و خاطرات شما</h3>
-      <p style="font-size: 14px; margin-bottom: 16px;">
+      <p style="font-size: 12px; margin: 0 0 12px;">
         برای دلگرمی خانواده و به یادگار ماندن خاطرات، می‌توانید پیام خود را در کادر زیر بنویسید.
       </p>
-      <form action="https://formspree.io/f/mzdpewqk" method="POST" class="messages-form">
-        <textarea name="message" placeholder="پیام تسلیت، خاطره یا دعای خود را اینجا بنویسید..." required></textarea>
-        <input type="email" name="email" placeholder="ایمیل شما (اختیاری)">
-        <button type="submit">ارسال پیام</button>
-      </form>
+      <textarea placeholder="پیام تسلیت، خاطره یا دعای خود را اینجا بنویسید..."></textarea>
+      <button>ثبت نمادین پیام</button>
     </div>
 
   </div>
