@@ -41,7 +41,7 @@
     /* بخش بالایی: عکس چپ، متن راست */
     .top-section {
       display: flex;
-      flex-direction: row-reverse; /* برای RTL: متن راست، عکس چپ */
+      flex-direction: row-reverse;
       align-items: center;
       gap: 24px;
       margin: 25px 0 15px;
@@ -104,18 +104,31 @@
       font-size: 13px;
       color: #ffb74d;
     }
-    .messages textarea {
+
+    .messages-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .messages-form textarea {
       width: 100%;
-      max-width: 100%;
       min-height: 120px;
       border-radius: 8px;
       border: none;
       padding: 10px;
       font-family: inherit;
       resize: vertical;
+      font-size: 14px;
     }
-    .messages button {
-      margin-top: 10px;
+    .messages-form input {
+      width: 100%;
+      padding: 8px;
+      border-radius: 8px;
+      border: none;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .messages-form button {
       padding: 8px 18px;
       border-radius: 20px;
       border: none;
@@ -123,6 +136,11 @@
       color: #fff;
       cursor: pointer;
       font-size: 14px;
+      font-family: inherit;
+      align-self: center;
+    }
+    .messages-form button:hover {
+      background: #ff5722;
     }
 
     footer {
@@ -167,7 +185,6 @@
     </header>
 
     <div class="top-section">
-
       <div class="photo-wrapper">
         <img src="hajmahmood.jpg" alt="عکس مرحوم حاج محمود یحیی‌پور">
       </div>
@@ -186,7 +203,6 @@
           یاد لبخند و نگاه مهربانش همیشه در دل ما زنده خواهد ماند.
         </p>
       </div>
-
     </div>
 
     <div class="card">
@@ -194,33 +210,29 @@
       <p class="duaa">
         الفاتحه مع الصلوات<br>
         <br>
-        اللّهُمَّ اغفِر لَهُ وَارحَمهُ وَعافِهِ وَاعفُ عَنهُ،<br>
-        وَأکرِم نُزُلَهُ وَوَسِّع مُدخَلَهُ،<br>
-        وَاغسِلهِ بِالماءِ وَالثَّلجِ وَالبَردِ،<br>
-        وَنَقِّهِ مِنَ الخَطایا كَما يُنقَّى الثَّوبُ الأبيَضُ مِنَ الدَّنَس،<br>
+        اللّهُمَّ اغفِر لَهُ وَارحَمهُ وَعافِهِ وَاعفُ عَنهُ،<br>
+        وَأکرِم نُزُلَهُ وَوَسِّع مُدخَلَهُ،<br>
+        وَاغسِلهِ بِالماءِ وَالثَّلجِ وَالبَردِ،<br>
+        وَنَقِّهِ مِنَ الخَطایا كَما يُنقَّى الثَّوبُ الأبيَضُ مِنَ الدَّنَس،<br>
         وَأبدِلهُ داراً خَيراً مِن دَارِهِ، وَأهلاً خَيراً مِن أَهْلِهِ،<br>
-        وَأدخِلهُ الجَنَّةَ وَأعِذهُ مِن عَذابِ القَبرِ وَعَذابِ النّار.
+        وَأدخِلهُ الجَنَّةَ وَأعِذهُ مِن عَذابِ القَبرِ وَعَذابِ النّار.
       </p>
       <div class="candles">
         لطفاً پس از قرائت سوره حمد و سه مرتبه صلوات، ثوابش را به روح این عزیز تقدیم کنید.
       </div>
     </div>
 
-<div class="card messages">
-  <h3>پیام تسلیت و خاطرات شما</h3>
-  <p style="font-size: 14px;">
-    برای دلگرمی خانواده و به یادگار ماندن خاطرات، می‌توانید پیام خود را در کادر زیر بنویسید.
-  </p>
-  <form action="https://formspree.io/f/mzdpewqk" method="POST" style="text-align: right;">
-    <div style="margin-bottom: 12px;">
-      <textarea name="message" placeholder="پیام تسلیت، خاطره یا دعای خود را اینجا بنویسید..." required style="width: 100%; min-height: 120px; border-radius: 8px; border: none; padding: 10px; font-family: inherit; resize: vertical;"></textarea>
+    <div class="card">
+      <h3>پیام تسلیت و خاطرات شما</h3>
+      <p style="font-size: 14px; margin-bottom: 16px;">
+        برای دلگرمی خانواده و به یادگار ماندن خاطرات، می‌توانید پیام خود را در کادر زیر بنویسید.
+      </p>
+      <form action="https://formspree.io/f/mzdpewqk" method="POST" class="messages-form">
+        <textarea name="message" placeholder="پیام تسلیت، خاطره یا دعای خود را اینجا بنویسید..." required></textarea>
+        <input type="email" name="email" placeholder="ایمیل شما (اختیاری)">
+        <button type="submit">ارسال پیام</button>
+      </form>
     </div>
-    <div style="margin-bottom: 10px;">
-      <input type="email" name="email" placeholder="ایمیل شما (اختیاری)" style="width: 100%; padding: 8px; border-radius: 8px; border: none; font-family: inherit; font-size: 14px;">
-    </div>
-    <button type="submit" style="padding: 8px 18px; border-radius: 20px; border: none; background: #ff7043; color: #fff; cursor: pointer; font-size: 14px; font-family: inherit;">ارسال پیام</button>
-  </form>
-</div>
 
   </div>
 
@@ -231,5 +243,3 @@
   </div>
 </body>
 </html>
-
-
