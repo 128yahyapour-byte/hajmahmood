@@ -2,295 +2,672 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>مرحوم حاج محمود یحیی‌پور</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>یادبود مرحوم حاج محمود یحیی‌پور</title>
+  <meta name="description" content="یادبود مجازی شادروان حاج محمود یحیی‌پور؛ صفحه‌ای برای قرائت فاتحه و صلوات و ارسال پیام تسلیت و خاطرات.">
+  <meta name="theme-color" content="#04100c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="یادبود مرحوم حاج محمود یحیی‌پور">
+  <meta property="og:description" content="به پاس سال‌ها زحمت و مهربانی؛ با قرائت فاتحه و صلوات شادی روح آن عزیز را طلب کنیم.">
+  <meta property="og:image" content="hajmahmood.jpg">
 
   <!-- فونت فارسی وزیرمتن -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css">
 
   <style>
-    * {
-      box-sizing: border-box;
+    /* ---------- پایه ---------- */
+    :root {
+      --bg: #04100c;
+      --emerald: #0f3a2c;
+      --gold: #d9b978;
+      --gold-soft: #f3e2bb;
+      --text: #eceae3;
+      --muted: #9fb3aa;
+      --line: rgba(217, 185, 120, 0.22);
+      --radius: 24px;
+      --shadow: 0 30px 70px -35px rgba(0, 0, 0, 0.9);
+      --ease: cubic-bezier(0.22, 0.68, 0.2, 1);
     }
+
+    * { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
 
     body {
       margin: 0;
-      font-family: Vazirmatn, sans-serif;
-      background: radial-gradient(circle at top, #1e3c72, #000);
-      color: #fff;
-      text-align: center;
-    }
-    
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 15px 10px 40px;
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: Vazirmatn, "Segoe UI", sans-serif;
+      line-height: 1.8;
+      overflow-x: hidden;
     }
 
-    header {
-      margin-bottom: 15px;
-    }
-    header h1 {
-      margin: 8px 0 3px;
-      font-size: 24px;
-    }
-    header h2 {
-      margin: 0;
-      font-size: 18px;
-      color: #ffd27f;
-    }
-    .bismillah {
-      font-size: 16px;
-      margin-top: 8px;
-      color: #ffefc2;
-    }
-
-    /* بخش بالایی - موبایل: عکس بالا، متن زیر */
-    .top-section {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      margin: 15px 0 15px;
-    }
-    
-    .photo-wrapper {
-      width: 200px;
-      height: 250px;
-      border-radius: 12px;
+    /* ---------- فضای پشت صفحه ---------- */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
       overflow: hidden;
-      border: 3px solid rgba(255,255,255,0.8);
-      box-shadow: 0 0 15px rgba(0,0,0,0.8);
-      flex-shrink: 0;
+      background:
+        radial-gradient(115% 85% at 50% -12%, #0d3b2c 0%, rgba(13, 59, 44, 0) 58%),
+        radial-gradient(85% 65% at 92% 6%, rgba(217, 185, 120, 0.14), rgba(217, 185, 120, 0) 62%),
+        radial-gradient(90% 70% at 8% 102%, rgba(12, 58, 43, 0.6), rgba(12, 58, 43, 0) 66%),
+        linear-gradient(180deg, #04100c 0%, #030b08 46%, #04100c 100%);
     }
-    .photo-wrapper img {
+
+    .backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.16;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.5;
+      will-change: transform;
+    }
+    .orb--1 {
+      width: 46vmax; height: 46vmax;
+      top: -14vmax; inset-inline-start: -16vmax;
+      background: radial-gradient(circle, rgba(23, 94, 71, 0.65), transparent 68%);
+      animation: drift 26s var(--ease) infinite alternate;
+    }
+    .orb--2 {
+      width: 34vmax; height: 34vmax;
+      top: 34vh; inset-inline-end: -12vmax;
+      background: radial-gradient(circle, rgba(217, 185, 120, 0.3), transparent 66%);
+      animation: drift 34s var(--ease) infinite alternate-reverse;
+    }
+    .orb--3 {
+      width: 40vmax; height: 40vmax;
+      bottom: -18vmax; inset-inline-start: 22vw;
+      background: radial-gradient(circle, rgba(16, 74, 56, 0.55), transparent 70%);
+      animation: drift 30s var(--ease) infinite alternate;
+    }
+
+    @keyframes drift {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to   { transform: translate3d(4vmax, -3vmax, 0) scale(1.12); }
+    }
+
+    /* نوار پیشرفت مطالعه */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      inset-inline: 0;
+      height: 2px;
+      z-index: 20;
+      transform: scaleX(0);
+      transform-origin: right center;
+      background: linear-gradient(90deg, transparent, var(--gold) 40%, var(--gold-soft));
+      box-shadow: 0 0 12px rgba(217, 185, 120, 0.55);
+    }
+
+    /* ---------- چیدمان ---------- */
+    .page {
       width: 100%;
-      height: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: clamp(32px, 7vw, 64px) clamp(16px, 5vw, 32px) 8px;
+    }
+
+    header.hero {
+      text-align: center;
+      margin-bottom: clamp(30px, 6vw, 56px);
+    }
+
+    .bismillah {
+      margin: 0 0 14px;
+      font-size: clamp(13px, 3.4vw, 15px);
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      opacity: 0.9;
+    }
+
+    .verse {
+      margin: 0;
+      font-size: clamp(22px, 6.2vw, 38px);
+      font-weight: 700;
+      line-height: 1.7;
+      color: var(--gold-soft);
+      text-shadow: 0 0 28px rgba(217, 185, 120, 0.24);
+    }
+
+    @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+      .verse {
+        background: linear-gradient(100deg, #f6ecd5 0%, var(--gold) 48%, #c9a76b 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        text-shadow: none;
+        filter: drop-shadow(0 0 26px rgba(217, 185, 120, 0.22));
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      margin: 18px 0 0;
+      padding: 6px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      font-size: clamp(12px, 3.2vw, 14px);
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    /* ---------- بخش معرفی ---------- */
+    .profile {
+      display: grid;
+      gap: clamp(28px, 5vw, 44px);
+      align-items: center;
+      margin-bottom: clamp(34px, 7vw, 56px);
+    }
+
+    .portrait {
+      position: relative;
+      margin: 0 auto;
+      width: min(280px, 74vw);
+      will-change: transform;
+    }
+
+    .portrait__aura {
+      position: absolute;
+      inset: -18% -14%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(217, 185, 120, 0.22), transparent 62%);
+      filter: blur(26px);
+      animation: breathe 7s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { opacity: 0.55; transform: scale(0.96); }
+      50%      { opacity: 0.95; transform: scale(1.04); }
+    }
+
+    .portrait__frame {
+      position: relative;
+      border-radius: 20px;
+      padding: 5px;
+      background: linear-gradient(150deg, rgba(243, 226, 187, 0.85), rgba(217, 185, 120, 0.18) 45%, rgba(15, 58, 44, 0.7));
+      box-shadow: var(--shadow), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+      animation: float 9s ease-in-out infinite;
+    }
+
+    .portrait__frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      background: linear-gradient(115deg, transparent 34%, rgba(255, 255, 255, 0.22) 48%, transparent 62%);
+      transform: translateX(-120%);
+      pointer-events: none;
+      animation: sheen 7s ease-in-out 2s infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(-4px); }
+      50%      { transform: translateY(4px); }
+    }
+
+    @keyframes sheen {
+      0%, 72% { transform: translateX(-120%); }
+      100%    { transform: translateX(120%); }
+    }
+
+    .portrait__frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
       object-fit: cover;
     }
-    
-    .text-wrapper {
-      text-align: center;
-      width: 100%;
-    }
+
     .name {
-      font-size: 18px;
-      margin-bottom: 4px;
-      font-weight: bold;
-    }
-    .dates {
-      font-size: 12px;
-      color: #ffddaa;
-      margin-bottom: 10px;
-      line-height: 1.6;
-    }
-    .intro {
-      font-size: 13px;
-      line-height: 1.8;
-      margin: 8px 0;
+      margin: 0 0 14px;
+      font-size: clamp(21px, 5.6vw, 31px);
+      font-weight: 700;
+      color: var(--gold-soft);
     }
 
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 0 0 20px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .meta li {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      padding: 7px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.035);
+      font-size: clamp(12px, 3.2vw, 13px);
+    }
+
+    .meta__label { color: var(--muted); }
+    .meta__value { color: #f6ecd5; font-weight: 600; }
+
+    .lead {
+      margin: 0 0 12px;
+      font-size: clamp(14px, 3.7vw, 16px);
+      line-height: 2.05;
+      color: #d7dcd6;
+    }
+    .lead:last-child { margin-bottom: 0; }
+
+    /* ---------- جداکننده ---------- */
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: clamp(6px, 2vw, 14px) auto clamp(26px, 5vw, 40px);
+      max-width: 320px;
+    }
+    .ornament__line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--line), transparent);
+    }
+    .ornament__diamond {
+      width: 7px;
+      height: 7px;
+      transform: rotate(45deg);
+      background: var(--gold);
+      box-shadow: 0 0 14px rgba(217, 185, 120, 0.7);
+    }
+
+    /* ---------- کارت‌ها ---------- */
     .card {
-      background: rgba(0,0,0,0.5);
-      border-radius: 10px;
-      padding: 15px;
-      margin: 12px 0;
-      box-shadow: 0 0 12px rgba(0,0,0,0.6);
-      text-align: right;
-    }
-    .card h3 {
-      margin: 0 0 8px;
-      font-size: 16px;
-      color: #ffcc80;
-      text-align: center;
-    }
-    .duaa {
-      font-size: 13px;
-      line-height: 2;
-    }
-    .candles {
-      margin-top: 12px;
-      font-size: 12px;
-      color: #ffb74d;
+      position: relative;
+      margin: 0 0 clamp(18px, 3.5vw, 26px);
+      padding: clamp(22px, 5.5vw, 38px);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018));
+      box-shadow: var(--shadow);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      overflow: hidden;
     }
 
-    .form-group {
-      margin-bottom: 10px;
+    .card::before {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      top: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(217, 185, 120, 0.55), transparent);
     }
-    .form-group label {
+
+    .card__title {
+      margin: 0 0 clamp(16px, 3.5vw, 24px);
+      font-size: clamp(17px, 4.4vw, 21px);
+      font-weight: 700;
+      text-align: center;
+      color: var(--gold-soft);
+    }
+
+    .card__desc {
+      margin: 0 0 clamp(18px, 4vw, 24px);
+      font-size: clamp(13px, 3.4vw, 14px);
+      line-height: 2;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* ---------- دعا ---------- */
+    .dua__lead {
+      margin: 0 0 clamp(18px, 4vw, 26px);
+      font-size: clamp(15px, 4vw, 18px);
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+    }
+
+    .dua {
+      margin: 0;
+      font-size: clamp(16px, 4.3vw, 20px);
+      line-height: 2.55;
+      text-align: center;
+      color: #f6ecd5;
+      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    .dua__note {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 10px;
+      margin: clamp(20px, 4.5vw, 28px) 0 0;
+      padding: 14px 16px;
+      border: 1px solid rgba(217, 185, 120, 0.2);
+      border-radius: 16px;
+      background: rgba(217, 185, 120, 0.06);
+      font-size: clamp(12.5px, 3.3vw, 14px);
+      line-height: 1.95;
+      text-align: right;
+      color: #e7dcc4;
+    }
+
+    .dua__note svg {
+      flex-shrink: 0;
+      width: 18px;
+      height: 22px;
+      margin-top: 2px;
+      color: var(--gold);
+      animation: flicker 3.6s ease-in-out infinite;
+    }
+
+    @keyframes flicker {
+      0%, 100% { opacity: 0.7; transform: translateY(0); }
+      45%      { opacity: 1; transform: translateY(-1px); }
+      70%      { opacity: 0.82; }
+    }
+
+    /* ---------- فرم ---------- */
+    .field { margin-bottom: clamp(14px, 3vw, 18px); }
+
+    .field label {
       display: block;
-      font-size: 12px;
-      margin-bottom: 4px;
-      color: #ffddaa;
+      margin-bottom: 7px;
+      font-size: clamp(12.5px, 3.3vw, 13px);
+      color: #d3d8d2;
     }
-    .form-group input,
-    .card textarea {
+
+    .field input,
+    .field textarea {
       width: 100%;
-      border-radius: 8px;
-      border: none;
-      padding: 8px;
+      padding: 13px 15px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.32);
+      color: #fff;
       font-family: inherit;
-      font-size: 13px;
+      font-size: clamp(13px, 3.5vw, 14px);
+      line-height: 1.9;
+      transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.25s var(--ease);
     }
-    .card textarea {
-      min-height: 100px;
+
+    .field textarea {
+      min-height: 118px;
       resize: vertical;
     }
-    .form-group input:focus,
-    .card textarea:focus {
+
+    .field input::placeholder,
+    .field textarea::placeholder { color: #7c8b83; }
+
+    .field input:focus,
+    .field textarea:focus {
       outline: none;
-      box-shadow: 0 0 5px rgba(255, 112, 67, 0.5);
-    }
-    
-    .card button {
-      margin-top: 10px;
-      padding: 8px 20px;
-      border-radius: 18px;
-      border: none;
-      background: #ff7043;
-      color: #fff;
-      cursor: pointer;
-      font-size: 13px;
-      font-family: inherit;
-      width: 100%;
-    }
-    .card button:hover {
-      background: #ff5722;
+      border-color: rgba(217, 185, 120, 0.65);
+      background: rgba(0, 0, 0, 0.45);
+      box-shadow: 0 0 0 4px rgba(217, 185, 120, 0.12);
     }
 
-    footer {
-      font-size: 11px;
-      color: #cccccc;
+    #phone { direction: ltr; text-align: right; }
+
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 8px;
+      padding: 14px 24px;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f3e2bb, #d9b978 52%, #c19f62);
+      color: #17130a;
+      font-family: inherit;
+      font-size: clamp(14px, 3.8vw, 15px);
+      font-weight: 700;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow: 0 14px 30px -14px rgba(217, 185, 120, 0.7);
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), opacity 0.25s var(--ease);
+    }
+
+    .btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 42%;
+      inset-inline-start: -60%;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+      transform: skewX(-18deg);
+      transition: inset-inline-start 0.65s var(--ease);
+    }
+
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 20px 38px -16px rgba(217, 185, 120, 0.8); }
+    .btn:hover::after { inset-inline-start: 130%; }
+    .btn:active { transform: translateY(0); }
+    .btn:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 3px; }
+
+    .btn[disabled] {
+      cursor: progress;
+      opacity: 0.72;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn__spinner {
+      width: 15px;
+      height: 15px;
+      border: 2px solid rgba(23, 19, 10, 0.3);
+      border-top-color: #17130a;
+      border-radius: 50%;
+      opacity: 0;
+      animation: spin 0.8s linear infinite;
+    }
+
+    .btn.is-loading .btn__spinner { opacity: 1; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .form__status {
+      margin: 12px 0 0;
+      font-size: 12.5px;
+      line-height: 1.9;
+      text-align: center;
+      color: #f0b8a8;
+    }
+    .form__status:empty { display: none; }
+
+    .thanks {
+      text-align: center;
+      animation: fadeUp 0.7s var(--ease) both;
+    }
+
+    .thanks__icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 54px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(217, 185, 120, 0.45);
+      border-radius: 50%;
+      background: rgba(217, 185, 120, 0.1);
+      color: var(--gold);
+      font-size: 24px;
+    }
+
+    .thanks h4 {
+      margin: 0 0 8px;
+      font-size: clamp(16px, 4.2vw, 19px);
+      color: var(--gold-soft);
+    }
+
+    .thanks p {
+      margin: 0 0 18px;
+      font-size: clamp(13px, 3.4vw, 14px);
+      line-height: 2;
+      color: var(--muted);
+    }
+
+    .btn--ghost {
+      width: auto;
+      padding: 10px 22px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--gold-soft);
+      font-weight: 500;
+      box-shadow: none;
+    }
+    .btn--ghost::after { display: none; }
+    .btn--ghost:hover { background: rgba(217, 185, 120, 0.08); box-shadow: none; }
+
+    /* ---------- پاورقی ---------- */
+    .site-footer {
+      padding: clamp(26px, 6vw, 44px) 16px calc(30px + env(safe-area-inset-bottom));
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      background: linear-gradient(180deg, rgba(4, 16, 12, 0), rgba(217, 185, 120, 0.08));
       text-align: center;
     }
-    .page-footer-glow {
-      margin-top: 20px;
-      padding: 15px 10px 8px;
-      border-top: 1px solid rgba(255,255,255,0.08);
-      background: radial-gradient(circle at bottom,
-                rgba(255,171,64,0.35),
-                rgba(0,0,0,0.95));
+
+    .site-footer p {
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: clamp(11.5px, 3.1vw, 13px);
+      line-height: 2;
+      color: #b6c2ba;
     }
 
-    /* تبلت و بالاتر - عکس چپ، متن راست */
-    @media (min-width: 768px) {
-      .container {
-        padding: 20px 15px 60px;
+    .site-footer .footer-mark {
+      display: block;
+      width: 6px;
+      height: 6px;
+      margin: 0 auto 14px;
+      transform: rotate(45deg);
+      background: var(--gold);
+      opacity: 0.75;
+    }
+
+    /* ---------- انیمیشن ورود با اسکرول ---------- */
+    [data-reveal] {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0);
+      transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+      transition-delay: var(--delay, 0s);
+    }
+
+    [data-reveal].is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translate3d(0, 14px, 0); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* ---------- تبلت و دسکتاپ ---------- */
+    @media (min-width: 820px) {
+      .profile {
+        grid-template-columns: 320px 1fr;
+        align-items: center;
       }
-      header h1 {
-        font-size: 26px;
+      .portrait { grid-column: 2; grid-row: 1; width: 320px; }
+      .profile__text { grid-column: 1; grid-row: 1; }
+      .name { font-size: 30px; }
+      .meta { justify-content: flex-start; }
+      .lead { font-size: 15.5px; }
+      .btn { width: auto; min-width: 190px; }
+      .card__title { text-align: right; }
+      .card__desc { text-align: right; }
+      .dua { font-size: 19px; line-height: 2.7; }
+      .dua__note { margin-inline: auto; max-width: 620px; }
+    }
+
+    /* ---------- احترام به تنظیم کاهش حرکت ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
       }
-      header h2 {
-        font-size: 20px;
-      }
-      .bismillah {
-        font-size: 18px;
-      }
-      
-      .top-section {
-        flex-direction: row-reverse;
-        align-items: flex-start;
-        gap: 24px;
-        margin: 25px 0 15px;
-      }
-      .photo-wrapper {
-        width: 260px;
-        height: 320px;
-        border-radius: 16px;
-      }
-      
-      .text-wrapper {
-        text-align: right;
-        width: auto;
-        flex: 1;
-      }
-      .name {
-        font-size: 24px;
-        margin-bottom: 3px;
-      }
-      .dates {
-        font-size: 14px;
-        margin-bottom: 12px;
-      }
-      .intro {
-        font-size: 15px;
-        line-height: 2;
-        margin: 6px 0;
-      }
-      
-      .card {
-        padding: 20px;
-        margin: 15px 0;
-        border-radius: 12px;
-      }
-      .card h3 {
-        font-size: 18px;
-        margin-bottom: 10px;
-      }
-      .duaa {
-        font-size: 15px;
-        line-height: 2.3;
-      }
-      .candles {
-        font-size: 13px;
-      }
-      
-      .form-group {
-        margin-bottom: 12px;
-      }
-      .form-group label {
-        font-size: 13px;
-      }
-      .card textarea {
-        min-height: 120px;
-        font-size: 14px;
-      }
-      .card button {
-        padding: 10px 20px;
-        font-size: 14px;
-        width: auto;
-      }
-      
-      footer {
-        text-align: center;
-      }
+      [data-reveal] { opacity: 1; transform: none; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="bismillah">بسم الله الرحمن الرحیم</div>
-      <h1>انا لله و انا الیه راجعون</h1>
-      <h2>یادبود مجازی</h2>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <div class="backdrop" aria-hidden="true">
+    <span class="orb orb--1"></span>
+    <span class="orb orb--2"></span>
+    <span class="orb orb--3"></span>
+  </div>
+
+  <main class="page">
+    <header class="hero">
+      <p class="bismillah" data-reveal>بسم الله الرحمن الرحیم</p>
+      <h1 class="verse" data-reveal style="--delay: .1s">إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</h1>
+      <p class="badge" data-reveal style="--delay: .2s">یادبود مجازی</p>
     </header>
 
-    <div class="top-section">
-      <div class="photo-wrapper">
-        <img src="hajmahmood.jpg" alt="عکس مرحوم حاج محمود یحیی‌پور">
-      </div>
+    <section class="profile">
+      <figure class="portrait" data-parallax>
+        <div class="portrait__aura" aria-hidden="true"></div>
+        <div class="portrait__frame" data-reveal style="--delay: .1s">
+          <img src="hajmahmood.jpg" width="591" height="886"
+               alt="عکس مرحوم حاج محمود یحیی‌پور" decoding="async">
+        </div>
+      </figure>
 
-      <div class="text-wrapper">
-        <div class="name">شادروان حاج محمود یحیی‌پور</div>
-        <div class="dates">تاریخ تولد: 10 فروردین 1339<br>تاریخ وفات: 21 مرداد 1400</div>
+      <div class="profile__text">
+        <h2 class="name" data-reveal style="--delay: .15s">شادروان حاج محمود یحیی‌پور</h2>
 
-        <p class="intro">
+        <ul class="meta" data-reveal style="--delay: .2s">
+          <li><span class="meta__label">تاریخ تولد</span><span class="meta__value">10 فروردین 1339</span></li>
+          <li><span class="meta__label">تاریخ وفات</span><span class="meta__value">21 مرداد 1400</span></li>
+        </ul>
+
+        <p class="lead" data-reveal style="--delay: .25s">
           به پاس سال‌ها زحمت، مهربانی و خاطراتی که هرگز از ذهن خانواده و دوستان پاک نخواهد شد،
           این صفحه به یاد شادروان حاج محمود یحیی‌پور ایجاد شده است تا با قرائت فاتحه و صلوات
           شادی روح آن عزیز سفر کرده را طلب کنیم.
         </p>
-        <p class="intro">
+        <p class="lead" data-reveal style="--delay: .3s">
           او برای خانواده‌اش پدری مهربان و تکیه‌گاهی استوار بود؛
           یاد لبخند و نگاه مهربانش همیشه در دل ما زنده خواهد ماند.
         </p>
       </div>
+    </section>
+
+    <div class="ornament" data-reveal aria-hidden="true">
+      <span class="ornament__line"></span>
+      <span class="ornament__diamond"></span>
+      <span class="ornament__line"></span>
     </div>
 
-    <div class="card">
-      <h3>قرائت فاتحه و دعا</h3>
-      <p class="duaa">
-        الفاتحه مع الصلوات<br>
-        <br>
+    <section class="card" data-reveal>
+      <h3 class="card__title">قرائت فاتحه و دعا</h3>
+
+      <p class="dua__lead">الفاتحه مع الصلوات</p>
+
+      <p class="dua" lang="ar" dir="rtl">
         اللّهُمَّ اغفِر لَهُ وَارحَمهُ وَعافِهِ وَاعفُ عَنهُ،<br>
         وَأکرِم نُزُلَهُ وَوَسِّع مُدخَلَهُ،<br>
         وَاغسِلهِ بِالماءِ وَالثَّلجِ وَالبَردِ،<br>
@@ -298,46 +675,182 @@
         وَأبدِلهُ داراً خَيراً مِن دَارِهِ، وَأهلاً خَيراً مِن أَهْلِهِ،<br>
         وَأدخِلهُ الجَنَّةَ وَأعِذهُ مِن عَذابِ القَبرِ وَعَذابِ النّار.
       </p>
-      <div class="candles">
+
+      <p class="dua__note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M12 3.5c1.4 1.6 2.1 3 2.1 4.4a2.1 2.1 0 0 1-4.2 0c0-1.4.7-2.8 2.1-4.4Z"></path>
+          <path d="M9.5 12h5v8.5h-5z"></path>
+          <path d="M8 20.5h8"></path>
+        </svg>
         لطفاً پس از قرائت سوره حمد و سه مرتبه صلوات، ثوابش را به روح این عزیز تقدیم کنید.
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>پیام تسلیت و خاطرات شما</h3>
-      <p style="font-size: 12px; margin: 0 0 12px;">
-        برای دلگرمی خانواده و به یادگار ماندن خاطرات، پیام برای خانواده مرحوم ارسال کنید .
       </p>
-      
-      <form action="https://formspree.io/f/mzdpewqk" method="POST">
+    </section>
 
-        <div class="form-group">
-          <label for="lastName">نام و نام خانوادگی:</label>
-          <input type="text" id="lastName" name="lastName" required>
+    <section class="card" data-reveal>
+      <h3 class="card__title">پیام تسلیت و خاطرات شما</h3>
+      <p class="card__desc">
+        برای دلگرمی خانواده و به یادگار ماندن خاطرات، پیام برای خانواده مرحوم ارسال کنید.
+      </p>
+
+      <form id="condolenceForm" action="https://formspree.io/f/mzdpewqk" method="POST">
+        <div class="field">
+          <label for="lastName">نام و نام خانوادگی</label>
+          <input type="text" id="lastName" name="lastName" autocomplete="name" required>
         </div>
-        
-        <div class="form-group">
-          <label for="phone">تلفن همراه:</label>
-          <input type="tel" id="phone" name="phone" placeholder="09xxxxxxxxx" required>
+
+        <div class="field">
+          <label for="phone">تلفن همراه</label>
+          <input type="tel" id="phone" name="phone" placeholder="09xxxxxxxxx"
+                 inputmode="tel" autocomplete="tel" required>
         </div>
-        
-        <div class="form-group">
-          <label for="message">پیام شما:</label>
-          <textarea id="message" name="message" placeholder="پیام تسلیت، خاطره یا دعای خود را اینجا بنویسید..." required></textarea>
+
+        <div class="field">
+          <label for="message">پیام شما</label>
+          <textarea id="message" name="message"
+                    placeholder="پیام تسلیت، خاطره یا دعای خود را اینجا بنویسید..." required></textarea>
         </div>
-        
-        <button type="submit">ارسال پیام</button>
+
+        <button type="submit" class="btn">
+          <span class="btn__label">ارسال پیام</span>
+          <span class="btn__spinner" aria-hidden="true"></span>
+        </button>
+
+        <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
       </form>
-    </div>
 
-  </div>
+      <div class="thanks" id="thanks" hidden tabindex="-1">
+        <div class="thanks__icon" aria-hidden="true">&#10003;</div>
+        <h4>پیام شما ثبت شد</h4>
+        <p>
+          از همراهی و همدلی شما سپاسگزاریم. خداوند روح شادروان حاج محمود یحیی‌پور را قرین رحمت خود قرار دهد.
+        </p>
+        <button type="button" class="btn btn--ghost" id="writeAgain">ارسال پیام دیگر</button>
+      </div>
+    </section>
+  </main>
 
-  <div class="page-footer-glow">
-    <footer>
-      شادی روح شادروان حاج محمود یحیی‌پور صلوات و فاتحه‌ای قرائت فرمایید.
-    </footer>
-  </div>
+  <footer class="site-footer">
+    <span class="footer-mark" aria-hidden="true"></span>
+    <p>شادی روح شادروان حاج محمود یحیی‌پور صلوات و فاتحه‌ای قرائت فرمایید.</p>
+  </footer>
+
+  <script>
+    (function () {
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ورود تدریجی بخش‌ها هنگام اسکرول */
+      var revealItems = document.querySelectorAll('[data-reveal]');
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        Array.prototype.forEach.call(revealItems, function (el) {
+          el.classList.add('is-visible');
+        });
+      } else {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
+
+        Array.prototype.forEach.call(revealItems, function (el) {
+          observer.observe(el);
+        });
+      }
+
+      /* نوار پیشرفت و حرکت آرام عکس */
+      var progress = document.getElementById('scrollProgress');
+      var parallaxTarget = document.querySelector('[data-parallax]');
+      var scheduled = false;
+
+      function updateScroll() {
+        var root = document.documentElement;
+        var max = root.scrollHeight - root.clientHeight;
+        var ratio = max > 0 ? root.scrollTop / max : 0;
+
+        if (progress) {
+          progress.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+        }
+
+        if (parallaxTarget && !reduceMotion && window.innerWidth >= 820) {
+          var rect = parallaxTarget.getBoundingClientRect();
+          var offset = (rect.top + rect.height / 2 - window.innerHeight / 2) * -0.05;
+          parallaxTarget.style.transform = 'translate3d(0,' + offset.toFixed(2) + 'px,0)';
+        }
+
+        scheduled = false;
+      }
+
+      function onScroll() {
+        if (!scheduled) {
+          scheduled = true;
+          window.requestAnimationFrame(updateScroll);
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      updateScroll();
+
+      /* ارسال فرم بدون ترک صفحه */
+      var form = document.getElementById('condolenceForm');
+      var statusEl = document.getElementById('formStatus');
+      var thanksEl = document.getElementById('thanks');
+      var writeAgain = document.getElementById('writeAgain');
+
+      if (form) {
+        var submitBtn = form.querySelector('button[type="submit"]');
+        var submitLabel = submitBtn.querySelector('.btn__label');
+        var defaultLabel = submitLabel.textContent;
+
+        form.addEventListener('submit', function (event) {
+          if (!window.fetch || !window.FormData) {
+            return; /* مرورگر قدیمی: ارسال معمولی فرم */
+          }
+
+          event.preventDefault();
+          statusEl.textContent = '';
+          submitBtn.disabled = true;
+          submitBtn.classList.add('is-loading');
+          submitLabel.textContent = 'در حال ارسال…';
+
+          fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { Accept: 'application/json' }
+          })
+            .then(function (response) {
+              if (!response.ok) {
+                throw new Error('submit-failed');
+              }
+              form.hidden = true;
+              thanksEl.hidden = false;
+              thanksEl.focus();
+              form.reset();
+            })
+            .catch(function () {
+              statusEl.textContent = 'ارسال پیام انجام نشد. لطفاً اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.';
+            })
+            .then(function () {
+              submitBtn.disabled = false;
+              submitBtn.classList.remove('is-loading');
+              submitLabel.textContent = defaultLabel;
+            });
+        });
+      }
+
+      if (writeAgain) {
+        writeAgain.addEventListener('click', function () {
+          thanksEl.hidden = true;
+          form.hidden = false;
+          var firstField = form.querySelector('input');
+          if (firstField) {
+            firstField.focus();
+          }
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
-
-
