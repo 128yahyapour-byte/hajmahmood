@@ -71,47 +71,7 @@
         "primaryImageOfPage": {
           "@type": "ImageObject",
           "url": "https://hajmahmood.ir/hajmahmood.jpg"
-        },
-        "mainEntity": { "@id": "https://hajmahmood.ir/#faq" }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://hajmahmood.ir/#faq",
-        "isPartOf": { "@id": "https://hajmahmood.ir/#webpage" },
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "این صفحه چه صفحه‌ای است؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "این صفحه یادبود مجازی شادروان حاج محمود یحیی‌پور است؛ جایی برای قرائت فاتحه و صلوات و ثبت پیام تسلیت و خاطرات برای خانواده ایشان."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "چطور برای مرحوم فاتحه بخوانیم؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "یک مرتبه سوره حمد و سه مرتبه صلوات بخوانید و ثواب آن را به روح شادروان حاج محمود یحیی‌پور تقدیم کنید."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "چطور پیام تسلیت یا خاطره بفرستم؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "نام و نام خانوادگی، شماره تلفن همراه و متن پیام را در فرم همین صفحه وارد کنید و دکمه ارسال پیام را بزنید. پیام شما برای خانواده مرحوم ارسال می‌شود."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "مرحوم حاج محمود یحیی‌پور که بود؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "شادروان حاج محمود یحیی‌پور، زاده 10 فروردین 1339 و درگذشته 21 مرداد 1400، برای خانواده‌اش پدری مهربان و تکیه‌گاهی استوار بود."
-            }
-          }
-        ]
+        }
       }
     ]
   }
@@ -668,49 +628,6 @@
       opacity: 0.75;
     }
 
-    /* ---------- پرسش‌های متداول ---------- */
-    .faq details {
-      padding: clamp(12px, 3vw, 16px) 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-    }
-
-    .faq details:first-of-type {
-      border-top: 0;
-      padding-top: 0;
-    }
-
-    .faq summary {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      list-style: none;
-      cursor: pointer;
-      font-size: clamp(13.5px, 3.6vw, 15px);
-      font-weight: 600;
-      color: #ede6d6;
-    }
-
-    .faq summary::-webkit-details-marker { display: none; }
-
-    .faq summary::after {
-      content: "+";
-      flex-shrink: 0;
-      font-size: 18px;
-      line-height: 1;
-      color: var(--gold);
-      transition: transform 0.3s var(--ease);
-    }
-
-    .faq details[open] summary::after { transform: rotate(45deg); }
-
-    .faq p {
-      margin: 10px 0 0;
-      font-size: clamp(12.5px, 3.3vw, 14px);
-      line-height: 2;
-      color: var(--muted);
-    }
-
     /* ---------- انیمیشن ورود با اسکرول ---------- */
     [data-reveal] {
       opacity: 0;
@@ -877,42 +794,6 @@
         </p>
         <button type="button" class="btn btn--ghost" id="writeAgain">ارسال پیام دیگر</button>
       </div>
-    </section>
-
-    <section class="card faq" data-reveal>
-      <h3 class="card__title">پرسش‌های متداول</h3>
-
-      <details>
-        <summary>این صفحه چه صفحه‌ای است؟</summary>
-        <p>
-          این صفحه یادبود مجازی شادروان حاج محمود یحیی‌پور است؛ جایی برای قرائت فاتحه و صلوات
-          و ثبت پیام تسلیت و خاطرات برای خانواده ایشان.
-        </p>
-      </details>
-
-      <details>
-        <summary>چطور برای مرحوم فاتحه بخوانیم؟</summary>
-        <p>
-          یک مرتبه سوره حمد و سه مرتبه صلوات بخوانید و ثواب آن را به روح شادروان
-          حاج محمود یحیی‌پور تقدیم کنید.
-        </p>
-      </details>
-
-      <details>
-        <summary>چطور پیام تسلیت یا خاطره بفرستم؟</summary>
-        <p>
-          نام و نام خانوادگی، شماره تلفن همراه و متن پیام را در فرم همین صفحه وارد کنید
-          و دکمه ارسال پیام را بزنید. پیام شما برای خانواده مرحوم ارسال می‌شود.
-        </p>
-      </details>
-
-      <details>
-        <summary>مرحوم حاج محمود یحیی‌پور که بود؟</summary>
-        <p>
-          شادروان حاج محمود یحیی‌پور، زاده 10 فروردین 1339 و درگذشته 21 مرداد 1400،
-          برای خانواده‌اش پدری مهربان و تکیه‌گاهی استوار بود.
-        </p>
-      </details>
     </section>
   </main>
 
