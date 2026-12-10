@@ -818,31 +818,49 @@
         var submitLabel = submitBtn.querySelector('.btn__label');
         var defaultLabel = submitLabel.textContent;
 
+        function addMailFallback(container) {
+          /* راه پشتیبان همیشه در دسترس: برنامهٔ ایمیل بازدیدکننده */
+          var name = document.getElementById('lastName');
+          var phone = document.getElementById('phone');
+          var msg = document.getElementById('message');
+          var body = 'نام: ' + (name ? name.value : '') +
+                     '\nتلفن: ' + (phone ? phone.value : '') +
+                     '\n\n' + (msg ? msg.value : '');
+          var mail = document.createElement('a');
+          mail.className = 'btn btn--ghost';
+          mail.href = 'mailto:128yahyapour@gmail.com?subject=' +
+            encodeURIComponent('پیام تسلیت – یادبود حاج محمود یحیی‌پور') +
+            '&body=' + encodeURIComponent(body);
+          mail.textContent = 'ارسال با برنامهٔ ایمیل';
+          container.appendChild(mail);
+        }
+
         function showFormError(detail) {
           statusEl.textContent = '';
 
           var message = document.createElement('span');
-          message.textContent = 'ارسال پیام انجام نشد. لطفاً دوباره تلاش کنید.';
+          var text = detail || '';
 
-          if (detail && detail !== 'submit-failed') {
-            var reason = document.createElement('span');
-            reason.className = 'form__reason';
-            reason.lang = 'en';
-            reason.dir = 'ltr';
-            reason.textContent = detail;
-            message.appendChild(reason);
+          if (text.toLowerCase().indexOf('activate') !== -1) {
+            /* FormSubmit فرم را فعال نکرده است */
+            message.textContent =
+              'فرم هنوز در FormSubmit فعال نشده است. صندوق 128yahyapour@gmail.com (و پوشهٔ Spam) را ببینید، ' +
+              'ایمیلی با موضوع Activate را باز کنید و روی لینک فعال‌سازی بزنید؛ سپس دوباره ارسال کنید.';
+          } else {
+            message.textContent = 'ارسال پیام انجام نشد. لطفاً دوباره تلاش کنید.';
+
+            if (text && text !== 'submit-failed') {
+              var reason = document.createElement('span');
+              reason.className = 'form__reason';
+              reason.lang = 'en';
+              reason.dir = 'ltr';
+              reason.textContent = text;
+              message.appendChild(reason);
+            }
           }
 
           statusEl.appendChild(message);
-
-          var fallback = document.createElement('button');
-          fallback.type = 'button';
-          fallback.className = 'btn btn--ghost';
-          fallback.textContent = 'ارسال با صفحهٔ فرم';
-          fallback.addEventListener('click', function () {
-            form.submit(); /* ارسال معمولی: FormSubmit صفحهٔ خودش را نشان می‌دهد */
-          });
-          statusEl.appendChild(fallback);
+          addMailFallback(statusEl);
         }
 
         form.addEventListener('submit', function (event) {
@@ -897,6 +915,12 @@
               form.reset();
             })
             .catch(function (error) {
+              /* قطعی شبکه یا CORS: ارسال معمولی فرم، FormSubmit صفحهٔ نتیجه را خودش نشان می‌دهد */
+              if (error instanceof TypeError) {
+                form.submit();
+                return;
+              }
+
               var reason = error && error.message ? error.message : '';
 
               if (reason && reason !== 'submit-failed' && reason !== 'خطای سرور') {
