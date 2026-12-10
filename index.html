@@ -568,6 +568,20 @@
     }
     .form__status:empty { display: none; }
 
+    .form__reason {
+      display: block;
+      margin-top: 6px;
+      font-size: 11px;
+      line-height: 1.7;
+      opacity: 0.65;
+      word-break: break-word;
+    }
+
+    .form__status .btn--ghost {
+      display: block;
+      margin: 10px auto 0;
+    }
+
     .thanks {
       text-align: center;
       animation: fadeUp 0.7s var(--ease) both;
@@ -774,7 +788,7 @@
         <input type="hidden" name="_subject" value="پیام تسلیت جدید – یادبود حاج محمود یحیی‌پور">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="https://hajmahmood.ir/?sent=1">
+        <input type="hidden" name="_next" value="https://hajmahmood.ir/?sent=1#thanks">
         <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
 
         <div class="field">
@@ -888,6 +902,33 @@
         var submitLabel = submitBtn.querySelector('.btn__label');
         var defaultLabel = submitLabel.textContent;
 
+        function showFormError(detail) {
+          statusEl.textContent = '';
+
+          var message = document.createElement('span');
+          message.textContent = 'ارسال پیام انجام نشد. لطفاً دوباره تلاش کنید.';
+
+          if (detail && detail !== 'submit-failed') {
+            var reason = document.createElement('span');
+            reason.className = 'form__reason';
+            reason.lang = 'en';
+            reason.dir = 'ltr';
+            reason.textContent = detail;
+            message.appendChild(reason);
+          }
+
+          statusEl.appendChild(message);
+
+          var fallback = document.createElement('button');
+          fallback.type = 'button';
+          fallback.className = 'btn btn--ghost';
+          fallback.textContent = 'ارسال با صفحهٔ فرم';
+          fallback.addEventListener('click', function () {
+            form.submit(); /* ارسال معمولی: FormSubmit صفحهٔ خودش را نشان می‌دهد */
+          });
+          statusEl.appendChild(fallback);
+        }
+
         form.addEventListener('submit', function (event) {
           if (!window.fetch || !window.FormData) {
             return; /* مرورگر قدیمی: ارسال معمولی فرم */
@@ -910,7 +951,9 @@
 
             var payload = {};
             new FormData(form).forEach(function (value, key) {
-              payload[key] = value;
+              if (value !== '') {
+                payload[key] = value; /* فیلد خالی (مثل _honey) فرستاده نمی‌شود */
+              }
             });
             body = JSON.stringify(payload);
           } else {
@@ -923,24 +966,30 @@
             headers: headers
           })
             .then(function (response) {
-              if (!response.ok) {
-                throw new Error('submit-failed');
-              }
               return response.json().catch(function () {
                 return {};
+              }).then(function (result) {
+                if (!response.ok || result.success === false || result.success === 'false') {
+                  throw new Error(result.message || 'خطای سرور');
+                }
               });
             })
-            .then(function (result) {
-              if (result.success === false || result.success === 'false') {
-                throw new Error('submit-failed');
-              }
+            .then(function () {
               form.hidden = true;
               thanksEl.hidden = false;
               thanksEl.focus();
               form.reset();
             })
-            .catch(function () {
-              statusEl.textContent = 'ارسال پیام انجام نشد. لطفاً اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.';
+            .catch(function (error) {
+              var reason = error && error.message ? error.message : '';
+
+              if (reason && reason !== 'submit-failed' && reason !== 'خطای سرور') {
+                showFormError(reason);
+                return;
+              }
+
+              /* اگر ارسال با fetch ممکن نشد، فرم به روش معمولی ارسال می‌شود */
+              form.submit();
             })
             .then(function () {
               submitBtn.disabled = false;
@@ -959,6 +1008,14 @@
             firstField.focus();
           }
         });
+      }
+      /* بازگشت از صفحهٔ FormSubmit: نمایش پیام تشکر */
+      if (/[?&]sent=1/.test(window.location.search) && form && thanksEl) {
+        form.hidden = true;
+        thanksEl.hidden = false;
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', window.location.pathname);
+        }
       }
     })();
   </script>
