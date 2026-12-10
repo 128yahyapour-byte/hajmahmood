@@ -489,6 +489,16 @@
 
     #phone { direction: ltr; text-align: right; }
 
+    /* میدان مخفی ضد ربات */
+    .honeypot {
+      position: absolute;
+      inset-inline-start: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
     .btn {
       position: relative;
       display: inline-flex;
@@ -760,7 +770,13 @@
         برای دلگرمی خانواده و به یادگار ماندن خاطرات، پیام برای خانواده مرحوم ارسال کنید.
       </p>
 
-      <form id="condolenceForm" action="https://formspree.io/f/mzdpewqk" method="POST">
+      <form id="condolenceForm" action="https://formsubmit.co/128yahyapour@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="پیام تسلیت جدید – یادبود حاج محمود یحیی‌پور">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://hajmahmood.ir/?sent=1">
+        <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
         <div class="field">
           <label for="lastName">نام و نام خانوادگی</label>
           <input type="text" id="lastName" name="lastName" autocomplete="name" required>
@@ -883,13 +899,39 @@
           submitBtn.classList.add('is-loading');
           submitLabel.textContent = 'در حال ارسال…';
 
-          fetch(form.action, {
+          var endpoint = form.action;
+          var headers = { Accept: 'application/json' };
+          var body;
+
+          if (endpoint.indexOf('formsubmit.co/') !== -1) {
+            /* FormSubmit برای ارسال با جاوااسکریپت نشانی مخصوص ajax دارد */
+            endpoint = endpoint.replace('formsubmit.co/', 'formsubmit.co/ajax/');
+            headers['Content-Type'] = 'application/json';
+
+            var payload = {};
+            new FormData(form).forEach(function (value, key) {
+              payload[key] = value;
+            });
+            body = JSON.stringify(payload);
+          } else {
+            body = new FormData(form);
+          }
+
+          fetch(endpoint, {
             method: 'POST',
-            body: new FormData(form),
-            headers: { Accept: 'application/json' }
+            body: body,
+            headers: headers
           })
             .then(function (response) {
               if (!response.ok) {
+                throw new Error('submit-failed');
+              }
+              return response.json().catch(function () {
+                return {};
+              });
+            })
+            .then(function (result) {
+              if (result.success === false || result.success === 'false') {
                 throw new Error('submit-failed');
               }
               form.hidden = true;
