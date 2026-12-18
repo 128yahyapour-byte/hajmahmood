@@ -1,0 +1,6 @@
+{
+  "app": "hajmahmood",
+  "platform": "docker",
+  "port": 8080,
+  "args": []
+}
