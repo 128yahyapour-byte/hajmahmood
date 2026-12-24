@@ -88,25 +88,50 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
   <style>
-    /* ---------- توکن‌های طرح: «شبِ یادبود» ---------- */
+    /* Stamp of decisions — طرح «شبِ یادبود»
+       زمینه: سبزِ شب (نه بنفش، نه خاکستری) + طلایی همرنگ قاب عکس.
+       حروف: وزیرمتن برای متن، امیری فقط برای آیات و دعا، نستعلیق فقط برای نام.
+       حرکت: یک لحظهٔ ورود در سرآغاز؛ بقیهٔ حرکت‌ها پاسخ به کاربر است، نه تزئین.
+       نقش تعاملی: گره‌چین ایزومتریک (به سبک hairline) بین سرآغاز و معرفی.
+       کف کیفیت: کنتراست، فوکوس مرئی، احترام به کاهش حرکت، چیدمان سالم موبایل. */
+
+    /* ---------- توکن‌های طرح (به سبک سیستم طراحی Astryx) ---------- */
     :root {
+      /* رنگ */
       --night: #030d0a;
       --night-2: #051711;
       --emerald: #0b3527;
       --gold: #d4b06a;
       --gold-soft: #f0dfb6;
       --gold-line: rgba(212, 176, 106, 0.30);
+      --gold-fill: rgba(212, 176, 106, 0.05);
       --ink: #ece7da;
       --ink-2: #d5dcd4;
       --muted: #9fb0a5;
       --shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.95);
+
+      /* فاصله و شعاع */
+      --radius-frame: 18px;
+      --radius-photo: 13px;
+      --radius-field: 12px;
+      --radius-note: 14px;
+
+      /* حرکت */
       --ease: cubic-bezier(0.22, 0.68, 0.2, 1);
+
+      /* فونت */
       --font-fa: Vazirmatn, "Segoe UI", sans-serif;
       --font-ar: Amiri, "Noto Naskh Arabic", serif;
       --font-na: "Noto Nastaliq Urdu", Vazirmatn, serif;
     }
 
     * { box-sizing: border-box; }
+
+    /* فوکوس مرئی برای همهٔ اجزای تعاملی */
+    :where(a, button, input, textarea, [tabindex]):focus-visible {
+      outline: 2px solid var(--gold-soft);
+      outline-offset: 3px;
+    }
     html { -webkit-text-size-adjust: 100%; }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -234,6 +259,22 @@
       background-position: center;
     }
 
+    /* ---------- نقش گره‌چین تعاملی (به سبک hairline) ----------
+       لبه‌های خطی ایزومتریک که به اشاره‌گر پاسخ می‌دهند؛ رنگ و
+       ضخامت قلم با همین متغیرها کنترل می‌شود (قرارداد hairline). */
+    .hairline {
+      --hairline-plate: transparent; /* نقش روی زمینهٔ صفحه می‌نشیند */
+      --hairline-hi: var(--gold-soft); /* چیزی که روشن است */
+      --hairline-mid: rgba(212, 176, 106, 0.55);
+      --hairline-lo: rgba(212, 176, 106, 0.28); /* حالت سکون */
+      --hairline-stroke: 0.9;
+      max-width: 640px;
+      height: clamp(150px, 38vw, 230px);
+      margin: clamp(6px, 2vw, 16px) auto clamp(20px, 5vw, 36px);
+      touch-action: pan-y; /* اسکرول عمودی موبایل دست‌نخورده می‌ماند */
+    }
+    .hairline svg { display: block; width: 100%; height: 100%; }
+
     /* ---------- سرآغاز: بسم‌الله، آیه و شمع ---------- */
     .hero {
       min-height: calc(100svh - 40px);
@@ -273,9 +314,10 @@
       padding: 6px 18px;
       border: 1px solid var(--gold-line);
       border-radius: 999px;
-      background: rgba(212, 176, 106, 0.05);
+      background: var(--gold-fill);
+      border-radius: 999px;
       font-size: clamp(12px, 3.2vw, 13.5px);
-      letter-spacing: 0.12em;
+      letter-spacing: 0.02em; /* حروفچینی باز فارسی، یک نشانِ اسلوب است */
       color: var(--muted);
       animation: riseIn 0.9s var(--ease) 2.15s both;
     }
@@ -303,7 +345,7 @@
     .portrait__frame {
       position: relative;
       padding: 6px;
-      border-radius: 18px;
+      border-radius: var(--radius-frame);
       background: linear-gradient(160deg, rgba(240, 223, 182, 0.9), rgba(212, 176, 106, 0.28) 46%, rgba(11, 53, 39, 0.85));
       box-shadow: var(--shadow), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
     }
@@ -314,7 +356,7 @@
       height: auto;
       aspect-ratio: 591 / 886;
       object-fit: cover;
-      border-radius: 13px;
+      border-radius: var(--radius-photo);
     }
 
     /* هالهٔ نور پشت قاب */
@@ -391,7 +433,9 @@
       transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), opacity 0.25s var(--ease);
       text-decoration: none;
     }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 20px 38px -16px rgba(212, 176, 106, 0.75); }
+    @media (hover: hover) {
+      .btn:hover { transform: translateY(-2px); box-shadow: 0 20px 38px -16px rgba(212, 176, 106, 0.75); }
+    }
     .btn:active { transform: translateY(0); }
     .btn:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 3px; }
     .btn[disabled] { cursor: progress; opacity: 0.72; transform: none; box-shadow: none; }
@@ -447,8 +491,8 @@
       margin: clamp(20px, 4.5vw, 28px) auto 0;
       padding: 13px 16px;
       border: 1px solid rgba(212, 176, 106, 0.2);
-      border-radius: 14px;
-      background: rgba(212, 176, 106, 0.05);
+      border-radius: var(--radius-note);
+      background: var(--gold-fill);
       font-size: clamp(13px, 3.4vw, 14px);
       line-height: 1.95;
       text-align: right;
@@ -465,6 +509,45 @@
       0%, 100% { opacity: 0.7; transform: translateY(0); }
       45%      { opacity: 1;   transform: translateY(-1px); }
       70%      { opacity: 0.82; }
+    }
+
+    .salavat {
+      margin-top: clamp(18px, 4vw, 26px);
+      text-align: center;
+    }
+    .salavat__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 11px 26px;
+      border: 1px solid var(--gold-line);
+      border-radius: 999px;
+      background: var(--gold-fill);
+      color: var(--gold-soft);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.25s var(--ease), transform 0.15s var(--ease);
+    }
+    @media (hover: hover) {
+      .salavat__btn:hover { background: rgba(212, 176, 106, 0.14); }
+    }
+    .salavat__btn:active { transform: scale(0.96); }
+    .salavat__btn:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 3px; }
+    .salavat__btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+    .salavat__btn.is-pulse svg { animation: salavatPulse 0.5s var(--ease); }
+    @keyframes salavatPulse {
+      0%   { transform: scale(1); }
+      40%  { transform: scale(1.4); }
+      100% { transform: scale(1); }
+    }
+    .salavat__count {
+      margin: 10px 0 0;
+      font-size: clamp(13px, 3.4vw, 14px);
+      line-height: 1.9;
+      color: var(--muted);
     }
 
     /* ---------- فرم تسلیت ---------- */
@@ -489,7 +572,7 @@
       width: 100%;
       padding: 13px 15px;
       border: 1px solid rgba(255, 255, 255, 0.11);
-      border-radius: 12px;
+      border-radius: var(--radius-field);
       background: rgba(0, 0, 0, 0.32);
       color: #fff;
       font-family: inherit;
@@ -583,8 +666,10 @@
       border-bottom: 1px solid rgba(212, 176, 106, 0.35);
       transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
     }
-    .footer-credit a:hover { color: var(--gold-soft); border-color: var(--gold); }
     .footer-credit a:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 3px; }
+    @media (hover: hover) {
+      .footer-credit a:hover { color: var(--gold-soft); border-color: var(--gold); }
+    }
     .footer-mark {
       display: block;
       width: 7px; height: 7px;
@@ -636,13 +721,17 @@
 
   <main class="page">
 
-    <!-- سرآغاز: شب یادبود و شمع روشن -->
+    <!-- سرآغاز: بسم‌الله و آیهٔ ارجاع -->
     <header class="hero">
       <p class="bismillah">بسم الله الرحمن الرحیم</p>
       <p class="verse">إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</p>
 
       <p class="hero__badge">یادبود مجازی</p>
     </header>
+
+    <!-- نقش گره‌چین تعاملی: به اشاره‌گر و لمس پاسخ می‌دهد -->
+    <div class="hairline" id="hairlineGirih" role="img"
+         aria-label="نقش هندسی گره‌چین که به اشاره‌گر پاسخ می‌دهد"></div>
 
     <!-- معرفی مرحوم -->
     <section class="profile">
@@ -712,6 +801,18 @@
         </svg>
         لطفاً پس از قرائت سوره حمد و سه مرتبه صلوات، ثوابش را به روح این عزیز تقدیم کنید.
       </p>
+
+      <div class="salavat">
+        <button type="button" class="salavat__btn" id="salavatBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3.5 20.5 12 12 20.5 3.5 12Z"></path>
+          </svg>
+          <span>صلوات</span>
+        </button>
+        <p class="salavat__count" id="salavatCount" role="status" aria-live="polite">
+          برای شادی روح آن عزیز، صلوات بشمارید
+        </p>
+      </div>
     </section>
 
     <!-- پیام تسلیت -->
@@ -795,6 +896,170 @@
 
         Array.prototype.forEach.call(revealItems, function (el) {
           observer.observe(el);
+        });
+      }
+
+      /* ---------- نقش گره‌چین تعاملی ----------
+         الهام و قراردادهای کتابخانهٔ hairline (lucasmarkes/hairline):
+         شکل خطی ایزومتریک که به اشاره‌گر پاسخ می‌دهد، با یک حلقهٔ
+         requestAnimationFrame که در حالت سکون و خارج از دید کامل
+         می‌ایستد، و با کاهش حرکت هم به اشاره‌گر پاسخ می‌دهد. */
+      var hairlineHost = document.getElementById('hairlineGirih');
+      if (hairlineHost) { initGirihFigure(hairlineHost); }
+
+      function initGirihFigure(host) {
+        var SVG_NS = 'http://www.w3.org/2000/svg';
+        var COLS = 10, ROWS = 4;
+        var tiles = [];
+        var view = { w: 0, h: 0 };
+        var tw = 0, th = 0;
+        var pt = { x: -1e5, y: -1e5, inside: false };
+        var raf = 0;
+        var onScreen = false;
+
+        function build() {
+          while (host.firstChild) { host.removeChild(host.firstChild); }
+          tiles = [];
+          view.w = host.clientWidth;
+          view.h = host.clientHeight;
+          if (!view.w || !view.h) { return; }
+
+          /* لوزی‌های ایزومتریک: نسبت کلاسیک ۲ به ۱ */
+          th = Math.min(view.w / (COLS + ROWS), (2 * view.h) / (COLS + ROWS));
+          tw = th * 2;
+          var x0 = (view.w - (COLS + ROWS) * tw / 2) / 2;
+          var y0 = (view.h - (COLS + ROWS) * th / 2) / 2;
+
+          var svg = document.createElementNS(SVG_NS, 'svg');
+          svg.setAttribute('viewBox', '0 0 ' + view.w + ' ' + view.h);
+          svg.setAttribute('aria-hidden', 'true');
+
+          for (var j = 0; j < ROWS; j++) {
+            for (var i = 0; i < COLS; i++) {
+              var cx = x0 + (i - j) * tw / 2;
+              var cy = y0 + (i + j) * th / 2;
+              var p = document.createElementNS(SVG_NS, 'path');
+              p.setAttribute('d',
+                'M' + cx + ' ' + (cy - th / 2) +
+                ' L' + (cx + tw / 2) + ' ' + cy +
+                ' L' + cx + ' ' + (cy + th / 2) +
+                ' L' + (cx - tw / 2) + ' ' + cy + ' Z');
+              p.setAttribute('fill', 'var(--hairline-hi)');
+              p.setAttribute('stroke', 'var(--hairline-hi)');
+              p.setAttribute('stroke-width', 'var(--hairline-stroke)');
+              p.setAttribute('stroke-linejoin', 'round');
+              p.style.opacity = '0.28';
+              p.style.willChange = 'transform, opacity';
+              svg.appendChild(p);
+              tiles.push({ el: p, cx: cx, cy: cy, u: 0, t: 0 });
+            }
+          }
+          host.appendChild(svg);
+        }
+
+        function tick() {
+          raf = 0;
+          var active = false;
+
+          for (var k = 0; k < tiles.length; k++) {
+            var tile = tiles[k];
+            var target = 0;
+
+            if (pt.inside) {
+              /* فاصله در صفحهٔ ایزومتریک: محور عمودی فشرده‌تر دیده می‌شود */
+              var dx = pt.x - tile.cx;
+              var dy = (pt.y - tile.cy) * 2;
+              var d = Math.sqrt(dx * dx + dy * dy);
+              var reach = tw * 2.4;
+              target = Math.max(0, 1 - d / reach);
+              target = target * target;
+            }
+            tile.t = target;
+            tile.u += (tile.t - tile.u) * 0.16;
+
+            if (Math.abs(tile.t - tile.u) > 0.002 || tile.u > 0.002) { active = true; }
+
+            var lift = tile.u * th * 0.9;
+            tile.el.style.transform = 'translateY(' + (-lift).toFixed(2) + 'px)';
+            tile.el.style.opacity = (0.28 + 0.72 * tile.u).toFixed(3);
+            tile.el.style.fillOpacity = (tile.u * 0.14).toFixed(3);
+          }
+
+          if (active && onScreen) {
+            raf = window.requestAnimationFrame(tick);
+          }
+        }
+
+        function wake() {
+          if (!raf && onScreen) { raf = window.requestAnimationFrame(tick); }
+        }
+
+        function toLocal(e) {
+          var rect = host.getBoundingClientRect();
+          pt.x = (e.clientX - rect.left) * view.w / rect.width;
+          pt.y = (e.clientY - rect.top) * view.h / rect.height;
+        }
+
+        host.addEventListener('pointermove', function (e) {
+          pt.inside = true;
+          toLocal(e);
+          wake();
+        });
+        host.addEventListener('pointerdown', function (e) {
+          pt.inside = true;
+          toLocal(e);
+          wake();
+        });
+        host.addEventListener('pointercancel', function () {
+          pt.inside = false;
+          wake();
+        });
+        host.addEventListener('pointerleave', function () {
+          pt.inside = false;
+          wake();
+        });
+
+        var resizeTimer = 0;
+        window.addEventListener('resize', function () {
+          window.clearTimeout(resizeTimer);
+          resizeTimer = window.setTimeout(build, 180);
+        });
+
+        /* خارج از دید، هیچ کاری نمی‌کند */
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (entries) {
+            onScreen = entries[0].isIntersecting;
+            wake();
+          }, { threshold: 0.05 }).observe(host);
+        } else {
+          onScreen = true;
+        }
+
+        build();
+      }
+
+      /* ---------- شمارندهٔ صلوات ----------
+         جزئی کوچک، در دسترس و با وضعیت زنده (به سبک اجزای 21st.dev) */
+      function toPersianDigits(n) {
+        return String(n).replace(/[0-9]/g, function (d) {
+          return '۰۱۲۳۴۵۶۷۸۹'.charAt(+d);
+        });
+      }
+
+      var salavatBtn = document.getElementById('salavatBtn');
+      var salavatCount = document.getElementById('salavatCount');
+      if (salavatBtn && salavatCount) {
+        var salavatTotal = 0;
+        salavatBtn.addEventListener('click', function () {
+          salavatTotal++;
+          salavatCount.textContent =
+            toPersianDigits(salavatTotal) + ' صلوات برای شادی روح آن عزیز تقدیم شد';
+          salavatBtn.classList.remove('is-pulse');
+          void salavatBtn.offsetWidth; /* شروع دوبارهٔ انیمیشن در تپ‌های پشت‌سرهم */
+          salavatBtn.classList.add('is-pulse');
+        });
+        salavatBtn.addEventListener('animationend', function () {
+          salavatBtn.classList.remove('is-pulse');
         });
       }
 
