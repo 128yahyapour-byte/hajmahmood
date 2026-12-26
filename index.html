@@ -97,6 +97,7 @@
 
     /* ---------- توکن‌های طرح (به سبک سیستم طراحی Astryx) ---------- */
     :root {
+      color-scheme: dark; /* نوار اسکرول و اجزای بومی همگانی شب */
       /* رنگ */
       --night: #030d0a;
       --night-2: #051711;
@@ -147,6 +148,7 @@
       font-size: 15.5px;
       line-height: 2;
       overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent; /* بازخورد فشردن به‌جای فلش پیشفرض */
     }
 
     ::selection { background: rgba(212, 176, 106, 0.35); color: #fff; }
@@ -245,6 +247,7 @@
       font-size: clamp(17px, 4.4vw, 21px);
       font-weight: 700;
       color: var(--gold-soft);
+      text-wrap: balance;
     }
     .section-title--center { text-align: center; }
 
@@ -305,6 +308,7 @@
       line-height: 1.75;
       color: var(--gold-soft);
       text-shadow: 0 0 34px rgba(212, 176, 106, 0.25);
+      text-wrap: balance;
       animation: riseIn 1s var(--ease) 0.35s both;
     }
 
@@ -315,11 +319,36 @@
       border: 1px solid var(--gold-line);
       border-radius: 999px;
       background: var(--gold-fill);
-      border-radius: 999px;
       font-size: clamp(12px, 3.2vw, 13.5px);
       letter-spacing: 0.02em; /* حروفچینی باز فارسی، یک نشانِ اسلوب است */
       color: var(--muted);
       animation: riseIn 0.9s var(--ease) 2.15s both;
+    }
+
+    /* خط تزئینی زیر آیه: خط، لوزی گره‌چین، خط */
+    .hero__rule {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: min(300px, 64vw);
+      margin-top: clamp(14px, 3.5vw, 22px);
+      opacity: 0;
+      animation: riseIn 0.9s var(--ease) 1.2s both;
+    }
+    .hero__rule::before,
+    .hero__rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-line));
+    }
+    .hero__rule::after { background: linear-gradient(90deg, var(--gold-line), transparent); }
+    .hero__rule span {
+      width: 8px; height: 8px;
+      flex-shrink: 0;
+      transform: rotate(45deg);
+      background: var(--gold);
+      opacity: 0.85;
     }
 
     @keyframes riseIn {
@@ -384,6 +413,7 @@
       text-align: center;
       color: var(--gold-soft);
       text-shadow: 0 0 30px rgba(212, 176, 106, 0.18);
+      text-wrap: balance;
     }
 
     .dates {
@@ -432,6 +462,7 @@
       box-shadow: 0 14px 30px -14px rgba(212, 176, 106, 0.65);
       transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), opacity 0.25s var(--ease);
       text-decoration: none;
+      touch-action: manipulation; /* بدون تأخیر ۳۰۰ میلیثانیه‌ای دوبار-تپ */
     }
     @media (hover: hover) {
       .btn:hover { transform: translateY(-2px); box-shadow: 0 20px 38px -16px rgba(212, 176, 106, 0.75); }
@@ -458,7 +489,9 @@
       font-weight: 500;
       box-shadow: none;
     }
-    .btn--ghost:hover { background: rgba(212, 176, 106, 0.08); box-shadow: none; }
+    @media (hover: hover) {
+      .btn--ghost:hover { background: rgba(212, 176, 106, 0.08); box-shadow: none; }
+    }
 
     .profile__cta { margin-top: 20px; }
 
@@ -529,6 +562,7 @@
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
+      touch-action: manipulation;
       transition: background 0.25s var(--ease), transform 0.15s var(--ease);
     }
     @media (hover: hover) {
@@ -565,6 +599,28 @@
       margin-bottom: 7px;
       font-size: 13px;
       color: var(--ink-2);
+    }
+
+    /* راهنمای پایدار زیر فیلد (نه فقط placeholder) */
+    .field__hint {
+      margin: 7px 0 0;
+      font-size: 12px;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    /* خطای درونخطی کنار خودِ فیلد */
+    .field__error {
+      margin: 7px 0 0;
+      font-size: 12.5px;
+      line-height: 1.8;
+      color: #f0a08c;
+    }
+    .field__error[hidden] { display: none; }
+    .field input[aria-invalid="true"],
+    .field textarea[aria-invalid="true"] {
+      border-color: rgba(224, 122, 95, 0.65);
+      box-shadow: 0 0 0 4px rgba(224, 122, 95, 0.12);
     }
 
     .field input,
@@ -618,7 +674,7 @@
       font-size: 11px;
       line-height: 1.7;
       opacity: 0.65;
-      word-break: break-word;
+      overflow-wrap: anywhere;
     }
     .form__status .btn--ghost { display: block; margin: 10px auto 0; }
 
@@ -636,7 +692,7 @@
       color: var(--gold);
       font-size: 24px;
     }
-    .thanks h4 { margin: 0 0 8px; font-size: clamp(16px, 4.2vw, 19px); color: var(--gold-soft); }
+    .thanks h3 { margin: 0 0 8px; font-size: clamp(16px, 4.2vw, 19px); color: var(--gold-soft); }
     .thanks p { margin: 0 0 18px; font-size: clamp(13px, 3.4vw, 14px); line-height: 2; color: var(--muted); }
 
     /* ---------- پاورقی ---------- */
@@ -726,6 +782,8 @@
       <p class="bismillah">بسم الله الرحمن الرحیم</p>
       <p class="verse">إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</p>
 
+      <div class="hero__rule" aria-hidden="true"><span></span></div>
+
       <p class="hero__badge">یادبود مجازی</p>
     </header>
 
@@ -780,7 +838,7 @@
       <span class="corner corner--tl"></span><span class="corner corner--tr"></span>
       <span class="corner corner--bl"></span><span class="corner corner--br"></span>
 
-      <h3 class="section-title section-title--center">قرائت فاتحه و دعا</h3>
+      <h2 class="section-title section-title--center">قرائت فاتحه و دعا</h2>
 
       <p class="dua__lead">الفاتحة مع الصلوات</p>
 
@@ -820,12 +878,12 @@
       <span class="corner corner--tl"></span><span class="corner corner--tr"></span>
       <span class="corner corner--bl"></span><span class="corner corner--br"></span>
 
-      <h3 class="section-title">پیام تسلیت و خاطرات شما</h3>
+      <h2 class="section-title">پیام تسلیت و خاطرات شما</h2>
       <p class="form__desc">
         برای دلگرمی خانواده و به یادگار ماندن خاطرات، پیام برای خانواده مرحوم ارسال کنید.
       </p>
 
-      <form class="form" id="condolenceForm" action="https://formsubmit.co/128yahyapour@gmail.com" method="POST">
+      <form class="form" id="condolenceForm" action="https://formsubmit.co/128yahyapour@gmail.com" method="POST" novalidate>
         <input type="hidden" name="_subject" value="پیام تسلیت جدید – یادبود حاج محمود یحیی‌پور">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
@@ -834,19 +892,26 @@
 
         <div class="field">
           <label for="lastName">نام و نام خانوادگی</label>
-          <input type="text" id="lastName" name="lastName" autocomplete="name" required>
+          <input type="text" id="lastName" name="lastName" autocomplete="name" required
+                 aria-describedby="error-lastName">
+          <p class="field__error" id="error-lastName" hidden></p>
         </div>
 
         <div class="field">
           <label for="phone">تلفن همراه</label>
-          <input type="tel" id="phone" name="phone" placeholder="09xxxxxxxxx"
-                 inputmode="tel" autocomplete="tel" required>
+          <input type="tel" id="phone" name="phone" placeholder="۰۹۱۲۳۴۵۶۷۸۹"
+                 inputmode="tel" autocomplete="tel" required
+                 aria-describedby="hint-phone error-phone">
+          <p class="field__hint" id="hint-phone">۱۱ رقم، به شکل ۰۹… — مثلاً ۰۹۱۲۳۴۵۶۷۸۹</p>
+          <p class="field__error" id="error-phone" hidden></p>
         </div>
 
         <div class="field">
           <label for="message">پیام شما</label>
           <textarea id="message" name="message"
-                    placeholder="پیام تسلیت، خاطره یا دعای خود را اینجا بنویسید..." required></textarea>
+                    placeholder="پیام تسلیت، خاطره یا دعای خود را اینجا بنویسید…" required
+                    aria-describedby="error-message"></textarea>
+          <p class="field__error" id="error-message" hidden></p>
         </div>
 
         <button type="submit" class="btn">
@@ -858,8 +923,12 @@
       </form>
 
       <div class="thanks" id="thanks" hidden tabindex="-1">
-        <div class="thanks__icon" aria-hidden="true">&#10003;</div>
-        <h4>پیام شما ثبت شد</h4>
+        <div class="thanks__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24">
+            <path d="M4 12.5 9.5 18 20 6.5"></path>
+          </svg>
+        </div>
+        <h3>پیام شما ثبت شد</h3>
         <p>
           از همراهی و همدلی شما سپاسگزاریم. خداوند روح شادروان حاج محمود یحیی‌پور را قرین رحمت خود قرار دهد.
         </p>
@@ -1098,6 +1167,74 @@
         var submitLabel = submitBtn.querySelector('.btn__label');
         var defaultLabel = submitLabel.textContent;
 
+        /* ---------- اعتبارسنجی درونخطی ----------
+           خطا زیر خودِ فیلد میآید (نه فقط در بالا)، اعتبارسنجی هنگام
+           blur انجام میشود (نه در حین تایپ) و پس از ارسال ناموفق،
+           فوکوس میرود روی نخستین فیلد نادرست. */
+        var phonePattern = /^09\d{9}$/;
+
+        function toLatinDigits(str) {
+          return str
+            .replace(/[۰-۹]/g, function (d) { return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)); })
+            .replace(/[٠-٩]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); });
+        }
+
+        var fieldDefs = [
+          {
+            input: 'lastName', error: 'error-lastName',
+            check: function (v) { return v.trim() ? '' : 'نام و نام خانوادگی را بنویسید.'; }
+          },
+          {
+            input: 'phone', error: 'error-phone',
+            check: function (v) {
+              var n = toLatinDigits(v).replace(/[\s\-()]/g, '');
+              return phonePattern.test(n) ? '' : 'شمارهٔ همراه را با ۱۱ رقم و به شکل ۰۹… وارد کنید.';
+            }
+          },
+          {
+            input: 'message', error: 'error-message',
+            check: function (v) { return v.trim() ? '' : 'متن پیام را بنویسید.'; }
+          }
+        ];
+
+        function setFieldError(def, msg) {
+          var input = document.getElementById(def.input);
+          var err = document.getElementById(def.error);
+          if (!input || !err) { return true; }
+
+          if (msg) {
+            err.textContent = msg;
+            err.hidden = false;
+            input.setAttribute('aria-invalid', 'true');
+            return false;
+          }
+          err.hidden = true;
+          input.removeAttribute('aria-invalid');
+          return true;
+        }
+
+        fieldDefs.forEach(function (def) {
+          var input = document.getElementById(def.input);
+          if (!input) { return; }
+
+          var touched = false;
+          input.addEventListener('blur', function () {
+            touched = true;
+            setFieldError(def, def.check(input.value));
+          });
+          input.addEventListener('input', function () {
+            if (touched) { setFieldError(def, def.check(input.value)); }
+          });
+        });
+
+        /* شمارهٔ تلفن پیش از ارسال، یکدست با ارقام لاتین فرستاده میشود */
+        function normalizePhone() {
+          var phoneInput = document.getElementById('phone');
+          if (phoneInput) {
+            phoneInput.value = toLatinDigits(phoneInput.value).replace(/[\s\-()]/g, '');
+          }
+        }
+
         function addMailFallback(container) {
           /* راه پشتیبان همیشه در دسترس: برنامهٔ ایمیل بازدیدکننده */
           var name = document.getElementById('lastName');
@@ -1144,12 +1281,29 @@
         }
 
         form.addEventListener('submit', function (event) {
-          if (!window.fetch || !window.FormData) {
-            return; /* مرورگر قدیمی: ارسال معمولی فرم */
-          }
-
           event.preventDefault();
           statusEl.textContent = '';
+
+          /* نخست اعتبارسنجی درونخطی؛ در صورت خطا، فوکوس روی نخستین فیلد نادرست */
+          var firstBad = null;
+          fieldDefs.forEach(function (def) {
+            var input = document.getElementById(def.input);
+            var ok = setFieldError(def, def.check(input ? input.value : ''));
+            if (!ok && !firstBad) { firstBad = input; }
+          });
+          if (firstBad) {
+            firstBad.focus();
+            return;
+          }
+
+          normalizePhone();
+
+          if (!window.fetch || !window.FormData) {
+            /* مرورگر قدیمی: ارسال معمولی فرم */
+            form.submit();
+            return;
+          }
+
           submitBtn.disabled = true;
           submitBtn.classList.add('is-loading');
           submitLabel.textContent = 'در حال ارسال…';
